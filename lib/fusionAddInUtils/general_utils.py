@@ -9,7 +9,6 @@
 #  AUTODESK, INC. DOES NOT WARRANT THAT THE OPERATION OF THE PROGRAM WILL BE
 #  UNINTERRUPTED OR ERROR FREE.
 
-import os
 import traceback
 import adsk.core
 
@@ -62,48 +61,3 @@ def handle_error(name: str, show_message_box: bool = False):
     # If desired you could show an error as a message box.
     if show_message_box:
         ui.messageBox(f'{name}\n{traceback.format_exc()}')
-
-
-def import_step_file(file_path: str) -> bool:
-    """Import a STEP file into the active design.
-
-    Arguments:
-    file_path -- The full path to the STEP file to import.
-
-    Returns:
-    True if the import was successful, False otherwise.
-    """
-    try:
-        # Get the active document and design
-        doc = app.activeDocument
-        if not doc:
-            ui.messageBox('No active document. Please open or create a design first.')
-            return False
-        
-        design = doc.design
-        if not design:
-            ui.messageBox('No active design. Please open or create a design first.')
-            return False
-
-        # Verify file exists
-        if not os.path.exists(file_path):
-            ui.messageBox(f'File not found: {file_path}')
-            return False
-
-        # Import the STEP file
-        log(f'Importing STEP file: {file_path}')
-        
-        # Normalize the path for the command (use forward slashes)
-        normalized_path = file_path.replace('\\', '/')
-        
-        # Try using the file open command
-        cmd = f'FileOpen "{normalized_path}"'
-        result = app.executeTextCommand(cmd)
-        
-        log(f'FileOpen command result: {result}')
-        log(f'Successfully imported: {os.path.basename(file_path)}')
-        return True
-        
-    except Exception as e:
-        log(f'Error importing STEP file: {str(e)}', adsk.core.LogLevels.ErrorLogLevel)
-        return False

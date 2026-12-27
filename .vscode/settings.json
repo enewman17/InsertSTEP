@@ -1,11 +1,11 @@
 {
   "python-envs.defaultEnvManager": "ms-python.python:system",
-  "fusion-360-helper.enabled": true,
-  "python.autoComplete.extraPaths": [
-    "C:\\Users\\enewm\\AppData\\Roaming\\Autodesk\\Autodesk Fusion 360\\API\\Python\\defs"
+  "python.analysis.extraPaths": [
+    "C:\\Users\\gonzo\\AppData\\Roaming\\Autodesk\\Autodesk Fusion 360\\API\\Python\\defs"
   ],
-  "fusion-360-helper.python.pythonPath": "C:\\Users\\enewm\\AppData\\Local\\Autodesk\\webdeploy\\production\\fd081b4c15f2fc37998034adb20de16163fc298f\\Python\\python.exe",
+  "fusion-360-helper.enabled": true,
+  "fusion-360-helper.python.pythonPath": "C:\\Program Files\\Autodesk\\Fusion\\2707.1.38\\Python\\python.exe",
   "fusion-360-helper.python.extraLibs": [
-    "C:\\Users\\enewm\\AppData\\Roaming\\Autodesk\\Autodesk Fusion 360\\API\\Python\\defs"
+    "C:\\Users\\gonzo\\AppData\\Roaming\\Autodesk\\Autodesk Fusion 360\\API\\Python\\defs"
   ]
 }
